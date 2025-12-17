@@ -1,0 +1,50 @@
+{% extends "base.jinja" %} {% block content %}
+<form action="" method="post" class="form" onsubmit="onSubmit()">
+  <img
+    class="form_img"
+    src="../static/img/sun-cloud-weather-icon.webp"
+    width="100"
+    alt="..."
+  />
+  <input
+    type="text"
+    id="city_input"
+    name="city"
+    placeholder="Enter City Name"
+    required
+    autofocus
+    autocapitalize="on"
+  />
+  <button type="submit" class="btn">Submit</button>
+</form>
+<div class="box-container">
+  <div class="box">
+    <div class="close-btn" onclick="invisible()">
+      <span class="line line1"></span>
+      <span class="line line2"></span>
+    </div>
+    <div class="info">
+      {% if data %}
+      {% with dict=data %}
+      <div class="main_mood">
+        <img
+          src="https://openweathermap.org/img/wn/{{ dict.get('icon') }}@4x.png"
+          alt="..."
+        />
+        <span>{{ dict.get("main") }} - {{ dict.get("description") }}</span>
+      </div>
+      <div class="weather_info">
+        <p>
+          temp : {{ dict.get("temp") }}°C - pressure :
+          {{ dict.get("pressure") }} Pa - humidity : {{ dict.get("humidity") }} RH
+        </p>
+      </div>
+      <div class="date">
+        <span> {{ dict.get("city") }}-{{ dict.get("date") }} </span>
+      </div>
+      {% endwith %}
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock content %}

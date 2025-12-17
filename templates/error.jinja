@@ -1,0 +1,6 @@
+{% extends "base.jinja" %}
+{% block content %}
+<a href="{{ url_for('error', error=error) }}" style="color: black; font-size: 5rem; font-family: Arial, Helvetica, sans-serif;">404</a>
+<p style="color: black; font-size: 2rem; font-family: Arial, Helvetica, sans-serif;">Not Found</p>
+<a href="{{ url_for('index') }}" style="text-transform: capitalize;">back</a>
+{% endblock content %}

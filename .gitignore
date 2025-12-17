@@ -1,0 +1,7 @@
+# ignore file
+.venv
+__pycache__
+static/css/*.scss
+static/css/*.map
+weather_map_sqlite.db
+WeatherMap_dataBase.db

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="author" content="AS">
+  <meta name="description" content="<...>">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}
+  Weather App
+  {% endblock title %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='./css/style.css') }}" type="text/css">
+  <script src="{{ url_for('static', filename='./js/app.js') }}" defer></script>
+</head>
+<body>
+  {% block content %}
+  
+  {% endblock content %}
+</body>
+</html>
